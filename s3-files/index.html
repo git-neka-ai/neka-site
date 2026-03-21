@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neka.AI — Make Your Customers Smile</title>
+<title>Neka.AI — Social Media for Food Trucks Because They Need to Be Remembered</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
@@ -173,10 +173,6 @@ nav.scrolled {
   text-decoration: none;
 }
 
-.nav-logo span {
-  color: var(--accent);
-}
-
 .nav-cta {
   background: var(--accent);
   color: var(--white);
@@ -209,20 +205,6 @@ nav.scrolled {
   position: relative;
 }
 
-.hero-question {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-style: italic;
-  font-size: clamp(1.4rem, 3.5vw, 2.6rem);
-  color: var(--gray-600);
-  max-width: 700px;
-  line-height: 1.3;
-  margin-bottom: 2.5rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s ease forwards 0.2s;
-}
-
 .hero-image-wrap {
   width: min(520px, 88vw);
   aspect-ratio: 1 / 1;
@@ -246,11 +228,11 @@ nav.scrolled {
   color: var(--ink);
   line-height: 1.1;
   letter-spacing: -0.02em;
-  max-width: 700px;
+  max-width: 780px;
   margin-bottom: 0.75rem;
   opacity: 0;
   transform: translateY(20px);
-  animation: fadeUp 0.8s ease forwards 0.9s;
+  animation: fadeUp 0.8s ease forwards 0.3s;
 }
 
 .hero-answer .accent { color: var(--accent); }
@@ -263,41 +245,17 @@ nav.scrolled {
   color: var(--gray-600);
   margin-bottom: 2.5rem;
   opacity: 0;
-  animation: fadeUp 0.8s ease forwards 1.1s;
+  animation: fadeUp 0.8s ease forwards 0.6s;
+  max-width: 600px;
 }
 
-.hero-form {
+.hero-cta-wrap {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.75rem;
-  width: min(420px, 90vw);
   opacity: 0;
-  animation: fadeUp 0.8s ease forwards 1.3s;
-}
-
-@media (min-width: 480px) {
-  .hero-form {
-    flex-direction: row;
-  }
-}
-
-.hero-form input {
-  flex: 1;
-  padding: 0.875rem 1.25rem;
-  border: 1.5px solid var(--gray-200);
-  border-radius: 100px;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--ink);
-  background: var(--white);
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-
-.hero-form input::placeholder { color: var(--gray-400); }
-
-.hero-form input:focus {
-  border-color: var(--accent);
+  animation: fadeUp 0.8s ease forwards 0.9s;
 }
 
 .btn-primary {
@@ -325,9 +283,34 @@ nav.scrolled {
 .hero-disclaimer {
   font-size: 0.78rem;
   color: var(--gray-400);
-  margin-top: 0.5rem;
+}
+
+/* ─── PROOF BAR ────────────────────────────────────────────────── */
+.proof-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  padding: 1.5rem clamp(1.5rem, 6vw, 5rem);
+  background: var(--accent);
   opacity: 0;
-  animation: fadeUp 0.8s ease forwards 1.5s;
+  animation: fadeUp 0.8s ease forwards 1.1s;
+}
+
+.proof-item {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.proof-item::before {
+  content: '✓';
+  font-weight: 700;
+  color: white;
 }
 
 /* ─── SECTION BASE ─────────────────────────────────────────────── */
@@ -406,12 +389,6 @@ section:nth-child(even) {
   margin: 0 auto;
 }
 
-/* ─── SECTION 2 — PHILOSOPHY ───────────────────────────────────── */
-#section-2 .centered-image {
-  aspect-ratio: 1 / 1;
-  width: min(700px, 95vw);
-}
-
 /* ─── DIVIDER ──────────────────────────────────────────────────── */
 .divider {
   width: 40px;
@@ -421,7 +398,7 @@ section:nth-child(even) {
   margin: 0;
 }
 
-/* ─── COMING SOON BADGE ────────────────────────────────────────── */
+/* ─── BADGE ────────────────────────────────────────────────────── */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -437,56 +414,140 @@ section:nth-child(even) {
   border: 1px solid rgba(196,98,45,0.2);
 }
 
+/* ─── FOUNDING TRUCK OFFER BOX ─────────────────────────────────── */
+.offer-box {
+  background: var(--accent-light);
+  border: 1.5px solid rgba(196,98,45,0.25);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+}
+
+.offer-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.offer-price .strike {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--gray-400);
+  text-decoration: line-through;
+}
+
+.offer-price .real {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+}
+
+.offer-price .period {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+}
+
+.offer-detail {
+  font-size: 0.85rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+.offer-spots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--accent);
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 100px;
+  width: fit-content;
+}
+
+/* ─── REVIEW EXAMPLE BOX ───────────────────────────────────────── */
+.review-scene {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.9rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .review-scene {
+    background: var(--gray-100);
+  }
+}
+
+.review-line {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.review-line .who {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent);
+  min-width: 90px;
+}
+
+.review-line .says {
+  color: var(--gray-600);
+  font-style: italic;
+}
+
+.review-line.owner .who {
+  color: var(--ink);
+}
+
+.review-line.owner .says {
+  color: var(--ink);
+  font-style: normal;
+}
+
+.review-divider {
+  height: 1px;
+  background: var(--gray-200);
+  margin: 0.1rem 0;
+}
+
+.review-trigger {
+  font-size: 0.8rem;
+  color: var(--gray-400);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 /* ─── FINAL CTA SECTION ────────────────────────────────────────── */
 #section-9 {
-  background: var(--ink);
-  color: var(--white);
+  background: #1A1510;
+  color: #F6F2EC;
   text-align: center;
 }
 
-#section-9 .display { color: var(--white); }
+#section-9 .display { color: #F6F2EC; }
 #section-9 .body-lg { color: rgba(255,255,255,0.6); }
-
-.cta-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  width: min(460px, 90vw);
-  margin: 0 auto;
-}
-
-@media (min-width: 480px) {
-  .cta-form { flex-direction: row; }
-}
-
-.cta-form input {
-  flex: 1;
-  padding: 0.875rem 1.25rem;
-  border: 1.5px solid rgba(255,255,255,0.15);
-  border-radius: 100px;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--white);
-  background: rgba(255,255,255,0.08);
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-
-.cta-form input::placeholder { color: rgba(255,255,255,0.35); }
-.cta-form input:focus { border-color: var(--accent); }
-
-.cta-section-image {
-  width: min(300px, 80vw);
-  aspect-ratio: 1 / 1;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  margin: 0 auto 2rem;
-  opacity: 0.15;
-}
 
 /* ─── FOOTER ───────────────────────────────────────────────────── */
 footer {
-  background: var(--ink);
+  background: #0B0D10;
   border-top: 1px solid rgba(255,255,255,0.06);
   padding: 2rem clamp(1.5rem, 6vw, 5rem);
   display: flex;
@@ -503,8 +564,6 @@ footer {
   color: var(--white);
   letter-spacing: -0.02em;
 }
-
-.footer-logo span { color: var(--accent); }
 
 footer p {
   font-size: 0.8rem;
@@ -533,10 +592,6 @@ footer p {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes fadeUpScale {
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @keyframes pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(196,98,45,0); }
   50% { box-shadow: 0 0 0 8px rgba(196,98,45,0.15); }
@@ -547,11 +602,9 @@ footer p {
   50% { transform: translateY(-8px); }
 }
 
-.float {
-  animation: float 4s ease-in-out infinite;
-}
+.float { animation: float 4s ease-in-out infinite; }
 
-/* ─── EDITORIAL SPLIT (sections 3–8) ──────────────────────────── */
+/* ─── EDITORIAL SPLIT ──────────────────────────────────────────── */
 .editorial {
   max-width: 1200px;
   margin: 0 auto;
@@ -603,6 +656,7 @@ footer p {
   flex-direction: column;
   gap: 1.1rem;
 }
+
 .philosophy-quote {
   font-family: var(--font-display);
   font-style: italic;
@@ -615,15 +669,6 @@ footer p {
   margin: 0.5rem 0;
 }
 
-.philosophy-question {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-  color: var(--accent);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
 /* ─── CHARACTER TAG ────────────────────────────────────────────── */
 .char-tag {
   display: inline-block;
@@ -633,14 +678,21 @@ footer p {
   color: var(--accent);
 }
 
-/* ─── RESPONSIVE TWEAKS ────────────────────────────────────────── */
+/* ─── RESPONSIVE ───────────────────────────────────────────────── */
 @media (max-width: 767px) {
-  .split-image {
-    aspect-ratio: 16 / 10;
-  }
+  .split-image { aspect-ratio: 16 / 10; }
+  .proof-bar { gap: 0.75rem 1.5rem; }
 }
 
 @media (prefers-color-scheme: dark) {
+  #section-9 .display { color: #F6F2EC; }
+  #section-9 .body-lg { color: rgba(246,242,236,0.75); }
+
+  #section-9,
+  footer {
+    background: #0B0D10;
+  }
+
   nav {
     background: rgba(15,17,19,0.92);
     border-bottom: 1px solid var(--gray-100);
@@ -648,19 +700,6 @@ footer p {
 
   nav.scrolled {
     box-shadow: 0 2px 24px rgba(0,0,0,0.45);
-  }
-
-  #section-9,
-  footer {
-    background: #0B0D10;
-  }
-
-  #section-9 .display {
-    color: var(--ink);
-  }
-
-  #section-9 .body-lg {
-    color: rgba(246,242,236,0.75);
   }
 }
 </style>
@@ -673,232 +712,346 @@ footer p {
     <img src="site/logo.webp" alt="Neka.AI logo icon" style="height: 36px; width: 36px; object-fit: contain;">
     <span style="font-family: 'Oswald', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; font-size: 1.15rem; color: var(--gray-600);">Neka.AI</span>
   </a>
-  <button class="nav-cta" onclick="openModal()">Get Early Access</button>
+  <button class="nav-cta" onclick="openModal()">Start Free</button>
 </nav>
 
 <!-- ─── HERO ─────────────────────────────────────────────────────── -->
 <section id="hero">
-  <p class="hero-question">What do a mischievous jalapeño, a diva taco, and a staid old grill have in common?</p>
 
+  <!--
+  IMAGE PROMPT (hero.webp):
+  A vibrant, warm-lit food truck scene. A bold animated jalapeño character
+  with a mischievous grin leans out of the service window holding a taco,
+  posing for a photo being taken on a smartphone. Other whimsical kitchen
+  characters peek out from behind — a stoic grill character and a dramatic
+  taco character. The food truck is colorful and busy. Fun, editorial
+  illustration style with a cinematic, warm color palette.
+  -->
   <div class="hero-image-wrap float">
-    <img src="site/hero.webp" alt="The Jalapeño, The Taco, and The Grill performing at a restaurant table">
+    <img src="site/hero.webp" alt="Animated food truck characters running the show">
   </div>
 
-  <h1 class="hero-answer display">They can make your customers <span class="accent">smile!!!</span></h1>
-  <p class="hero-sub">Happy customers are repeat customers.</p>
+  <h1 class="hero-answer display">Social Media Branding for Food Trucks.<br><span class="accent">Crafted to be remembered.</span></h1>
 
-  <button class="btn-primary" onclick="openModal()">Get Early Access</button>
-  <p class="hero-disclaimer">No spam. No commitments. Just early access.</p>
+  <p class="hero-sub">Food trucks need to stand out. Standing out takes personality. That's why we create a cast of funny, memorable characters customers will remember and share.</p>
+
+  <p class="hero-sub" style="animation-delay: 0.6s;">A mischievous Jalapeño, a bureaucratic Timer, a diva Taco. Built exclusively for your truck — for your Brand.</p>
+
+  <p class="hero-sub" style="animation-delay: 0.8s; font-size: clamp(0.95rem, 2vw, 1.2rem);">Upload a photo. Your cast takes it from there — posts, captions, and review responses, all in a bold memorable voice. But you set the tone. You approve everything.</p>
+
+  <div class="hero-cta-wrap">
+    <button class="btn-primary" onclick="openModal()">Start Your First Month Free</button>
+    <p class="hero-disclaimer">No credit card. Cancel anytime.</p>
+  </div>
+
 </section>
 
-<!-- ─── SECTION 2 — PHILOSOPHY ───────────────────────────────────── -->
+<!-- ─── PROOF BAR ────────────────────────────────────────────────── -->
+<div class="proof-bar reveal">
+  <span class="proof-item">Posts to Instagram & Facebook</span>
+  <span class="proof-item">Responds to Google Reviews</span>
+  <span class="proof-item">10 custom characters per truck</span>
+  <span class="proof-item">5 minutes a week from you</span>
+</div>
+
+<!-- ─── SECTION 2 — THE PAIN ──────────────────────────────────────── -->
 <section id="section-2">
   <div class="centered">
-    <span class="eyebrow reveal">Our Philosophy</span>
+    <span class="eyebrow reveal">Sound familiar?</span>
 
     <div class="philosophy-quote reveal reveal-delay-1">
-      Everyone is using AI to run smarter ads.<br>
-      More targeting. More interruptions. More noise.
+      You know you should post more.<br>
+      You know you should respond to reviews.<br>
+      You just never have the time.
     </div>
 
     <hr class="divider reveal reveal-delay-2">
 
-    <p class="philosophy-question reveal reveal-delay-2">We asked a different question.</p>
-
     <p class="display display-md reveal reveal-delay-3">
-      Can making them <em>smile</em> make them regulars?
+      What if your kitchen ran your social media <em>while you ran your kitchen?</em>
     </p>
 
-    <div class="centered-image reveal reveal-delay-4">
-      <img src="site/section-2.webp" alt="Happy customers enjoying food outside a food truck">
+    <!--
+    IMAGE PROMPT (section-2.webp):
+    Overhead shot of a busy food truck kitchen. A frazzled food truck owner
+    in an apron is cooking while their phone buzzes with notifications on the
+    counter — Instagram alerts, a Google review notification. Warm, slightly
+    chaotic energy. Realistic photographic style with warm tones.
+    -->
+    <div class="centered-image reveal reveal-delay-4" style="width: min(700px, 95vw); aspect-ratio: 1/1;">
+      <img src="site/section-2.webp" alt="Busy food truck owner with no time for social media">
     </div>
   </div>
 </section>
 
-<!-- ─── SECTION 3 — WHY CHARACTERS + SITCOM ─────────────────────── -->
+<!-- ─── SECTION 3 — YOUR CAST ─────────────────────────────────────── -->
 <section id="section-3">
   <div class="editorial">
     <div class="editorial-header">
-      <span class="eyebrow reveal">Why It Works</span>
-      <h2 class="display display-lg reveal reveal-delay-1">A mascot gets recognized. A sitcom gets <em>followed.</em></h2>
+      <span class="eyebrow reveal">Your Cast</span>
+      <h2 class="display display-lg reveal reveal-delay-1">10 funny characters built for <em>your</em> kitchen. Nobody else's.</h2>
     </div>
     <div class="editorial-body">
+      <!--
+      IMAGE PROMPT (section-3.webp):
+      A cast reveal poster showing 10 whimsical food truck characters arranged
+      like a TV show ensemble — each with a distinct personality visible in
+      their expression and pose. Characters include a jalapeño, a taco, a grill,
+      a spatula, a hot sauce bottle, a napkin dispenser, a fryer basket, a
+      salt shaker, a chef's hat, and a takeout box. Each has a unique personality.
+      Bold, editorial illustration style on a warm cream background.
+      -->
       <div class="editorial-image reveal">
-        <img src="site/section-3.webp" alt="Characters performing a scene at a restaurant table while customers laugh">
+        <img src="site/section-3.webp" alt="10 custom food truck characters">
       </div>
       <div class="editorial-text">
         <hr class="divider reveal reveal-delay-1">
         <p class="body-lg reveal reveal-delay-1">
-          The Gecko didn't make Geico billions. The stories did. Every great brand has characters people remember — but a mascot just sits there.
+          Tell us about your truck — your cuisine, your neighborhood, your vibe. We build a cast of ten characters that could only exist in your specific kitchen.
         </p>
         <p class="body-lg reveal reveal-delay-2">
-          Give your restaurant a cast with a story and your customers don't just recognize them — they follow them. They wonder what <span class="char-tag">The Jalapeño</span> did this week. They have a favorite.
+          A Mexican truck has a jalapeño while an Italian truck has a pepperoncini.
         </p>
         <p class="body-lg reveal reveal-delay-3">
-          That kind of loyalty used to cost millions.<br>Now it costs a QR code.
+          Send us your photos and tell us about your truck. We build your entire cast — no forms, no dropdowns, no decisions to make. Meet your characters. If something doesn't feel right, just say so in plain English. More attitude, less drama, a completely different vibe — customize it to your truck.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── SECTION 4 — MEET YOUR CAST ──────────────────────────────── -->
+<!-- ─── SECTION 4 — INSTAGRAM & FACEBOOK ─────────────────────────── -->
 <section id="section-4">
   <div class="editorial">
     <div class="editorial-header">
-      <span class="eyebrow reveal">Your Cast</span>
-      <h2 class="display display-lg reveal reveal-delay-1">Every kitchen has a personality. We give it <em>a cast.</em></h2>
+      <span class="eyebrow reveal">Instagram & Facebook</span>
+      <h2 class="display display-lg reveal reveal-delay-1">Take a photo. Your cast <em>does the rest.</em></h2>
     </div>
     <div class="editorial-body reverse">
+      <!--
+      IMAGE PROMPT (section-4.webp):
+      A phone screen showing a beautifully composed Instagram post of a gourmet
+      taco, with an animated jalapeño character illustrated in the corner of the
+      image, leaning in with a huge proud grin, pointing at the dish like he
+      personally made it and couldn't be more pleased with himself. Below the
+      image, a witty caption is visible. The phone sits on a food truck counter
+      with warm ambient lighting. Realistic product photography style.
+      -->
       <div class="editorial-image reveal">
-        <img src="site/section-4.webp" alt="Neka.AI custom cast of characters">
+        <img src="site/section-4.webp" alt="Food photo with character overlay ready to post">
       </div>
       <div class="editorial-text">
         <hr class="divider reveal reveal-delay-1">
         <p class="body-lg reveal reveal-delay-1">
-          Upload a few photos. Tell us about your place and your customers. We handle the rest — building a cast of characters that could only exist in your specific kitchen, tuned to your crowd, your neighborhood, your vibe.
+          Upload a photo of your best dish. We place one of your characters into the scene and write a caption in their voice. You approve it — edit it, rewrite it, or send it back — and only then does it post to Instagram and Facebook.
         </p>
         <p class="body-lg reveal reveal-delay-2">
-          No configuration. No choices to make. Just characters that feel like they've always been there.
+          That photo you took on Tuesday? <span class="char-tag">The Jalapeño</span> is outraged it didn't get top billing. An hour later <span class="char-tag">The Grill</span> gives it a stoic, reluctant endorsement. Then <span class="char-tag">The Taco</span> chimes in convinced it's secretly about her.
+        </p>
+        <p class="body-lg reveal reveal-delay-3">
+          A live drama unfolding on your followers' feeds — and social algorithms reward exactly this kind of frequent, engaging posting by pushing your content to people who've never heard of you.
+        </p>
+        <p class="body-lg reveal reveal-delay-3" style="font-family: var(--font-display); font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--ink);">
+          One photo. Three posts. The more they see your posts, the more they crave your food!
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── SECTION 5 — GOOGLE MAPS ──────────────────────────────────── -->
+<!-- ─── SECTION 5 — GOOGLE REVIEWS ───────────────────────────────── -->
 <section id="section-5">
   <div class="editorial">
     <div class="editorial-header">
-      <span class="eyebrow reveal">On Google Maps</span>
-      <h2 class="display display-lg reveal reveal-delay-1">Before they visit, they <em>Google you.</em></h2>
+      <span class="eyebrow reveal">Google Reviews</span>
+      <h2 class="display display-lg reveal reveal-delay-1">Bad reviews happen. <em>How you respond is what people remember.</em></h2>
     </div>
     <div class="editorial-body">
+      <!--
+      IMAGE PROMPT (section-5.webp):
+      An illustrated scene of the jalapeño character reading a bad review on a
+      phone screen, visibly furious and pointing dramatically at it. Behind him,
+      a calm refrigerator character puts a hand on his shoulder to calm him down,
+      while a chef's hat character watches nervously. Warm kitchen setting.
+      Fun, expressive illustration style.
+      -->
       <div class="editorial-image reveal" style="aspect-ratio: 1/1;">
-        <img src="site/section-5.webp" alt="The Jalapeño leaning on a Google Maps icon">
+        <img src="site/section-5.webp" alt="Characters reacting to a Google review">
       </div>
       <div class="editorial-text">
         <hr class="divider reveal reveal-delay-1">
-        <p class="body-lg reveal reveal-delay-1">
-          Most restaurants give them photos and star ratings. You give them a quick episode featuring <span class="char-tag">The Jalapeño</span>, <span class="char-tag">The Taco</span>, and <span class="char-tag">The Grill</span>.
-        </p>
+
+        <div class="review-scene reveal reveal-delay-1">
+          <p class="review-trigger">★★☆☆☆ — "Taco was dry, waited 20 mins"</p>
+          <div class="review-divider"></div>
+          <div class="review-line">
+            <span class="who">🌶️ Jalapeño:</span>
+            <span class="says">"DRY?! I personally supervised that taco. I blame the timer. The timer did this."</span>
+          </div>
+          <div class="review-line">
+            <span class="who">❄️ Refrigerator:</span>
+            <span class="says">"Jalapeño. Breathe. This is not helping."</span>
+          </div>
+          <div class="review-line">
+            <span class="who">🌶️ Jalapeño:</span>
+            <span class="says">"The timer KNOWS what it did."</span>
+          </div>
+          <div class="review-divider"></div>
+          <div class="review-line owner">
+            <span class="who">👤 You:</span>
+            <span class="says">We're so sorry about your experience — clearly things got a little heated in the kitchen (the Jalapeño sends his apologies). We'd love to make it right. Show this reply for a free taco on your next visit. P.S. Want to know more about the Jalapeño and the rest of our crew? Meet the cast on our <span style="color: var(--accent); text-decoration: underline;">cast page</span></span>
+          </div>
+        </div>
+
         <p class="body-lg reveal reveal-delay-2">
-          They laugh. They get curious. They come in.
+          The characters absorb the drama so you don't have to. By the time the jalapeño has finished blaming the timer and the refrigerator has talked him down, you stepping in with an apology and a coupon just looks like the nicest person in the room.
         </p>
         <p class="body-lg reveal reveal-delay-3">
-          And unlike your regulars, they only get a taste — the full show is only available on-site.
+          And someone browsing your reviews who wasn't even planning to visit reads that exchange, smiles, and thinks — I kind of want to check this place out.
+        </p>
+        <p class="body-lg reveal reveal-delay-4">
+          Every response is drafted for you to read, edit word for word, or completely rewrite before it goes anywhere. Change a sentence, adjust the tone, scrap it entirely and start over — it's your response, we just give you a head start. Never auto-posted.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── SECTION 6 — INSTAGRAM ────────────────────────────────────── -->
+<!-- ─── SECTION 6 — THE SHOW ───────────────────────────────────────── -->
 <section id="section-6">
   <div class="editorial">
     <div class="editorial-header">
-      <span class="eyebrow reveal">On Your Instagram</span>
-      <h2 class="display display-lg reveal reveal-delay-1">You know you should post more. <em>Now you will.</em></h2>
+      <span class="eyebrow reveal">The Sitcom</span>
+      <h2 class="display display-lg reveal reveal-delay-1">Yes! Now your Truck has <em>its own Sitcom!</em></h2>
     </div>
-    <div class="editorial-body reverse">
+    <div class="editorial-body">
+      <!--
+      IMAGE: section-3.webp (use the generated image of couple laughing at characters on table)
+      A couple laughing at a restaurant table while the jalapeño, taco, and grill
+      characters are mid-drama in front of them. Warm candlelit evening setting.
+      -->
       <div class="editorial-image reveal">
-        <img src="site/section-6.webp" alt="Instagram episode content featuring kitchen characters">
+        <img src="site/section-3.webp" alt="Customers laughing at characters mid-drama">
       </div>
       <div class="editorial-text">
         <hr class="divider reveal reveal-delay-1">
         <p class="body-lg reveal reveal-delay-1">
-          Every week we deliver two ready-to-post episodes — image, hook, caption — all written in your characters' voices. Just hit post.
+          The Gecko didn't make Geico billions. The stories did. A mascot just sits there. The cast of a sitcom gets <em>followed.</em> Every Neka truck gets its own sitcom — short weekly episodes where your kitchen characters turn the most trivial moments into full-blown drama. The kitchen timer declares a full stop because the basil leaf is off center and an investigation is required. The chilli flakes file a formal complaint. The grill refuses to comment until legal counsel is present. Petty, exaggerated, completely ridiculous — and impossible to put down.
         </p>
         <p class="body-lg reveal reveal-delay-2">
-          And that food photo you took on Tuesday? This week <span class="char-tag">The Jalapeño</span> is outraged it didn't get top billing. Next week <span class="char-tag">The Grill</span> gives it a stoic, reluctant endorsement. The week after, <span class="char-tag">The Taco</span> is convinced it's secretly about her.
+          The sitcom does three things at once. It gives your characters a world and a history, so every post and review response feels consistent and earned. It generates a constant stream of content for your feed — each episode is material for weeks of posts. And it entertains your customers while they're waiting for their food, right there at your truck.
         </p>
         <p class="body-lg reveal reveal-delay-3">
-          One photo. Three weeks of content.<br>Zero blank caption boxes.
+          Your followers already know the kitchen timer doesn't let anything slide before he ever weighs in on a bad review. That's what makes it land.
         </p>
+
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── SECTION 7 — ON SITE ──────────────────────────────────────── -->
+<!-- ─── SECTION 7 — THE CAST PAGE ─────────────────────────────────── -->
 <section id="section-7">
   <div class="editorial">
     <div class="editorial-header">
-      <span class="eyebrow reveal">On Site</span>
-      <h2 class="display display-lg reveal reveal-delay-1">They're already there. They're already <em>on their phone.</em></h2>
-    </div>
-    <div class="editorial-body">
-      <div class="editorial-image reveal">
-        <img src="site/section-7.webp" alt="Customer laughing at their phone">
-      </div>
-      <div class="editorial-text">
-        <hr class="divider reveal reveal-delay-1">
-        <p class="body-lg reveal reveal-delay-1">
-          A QR code pulls them into an interactive episode — <span class="char-tag">The Jalapeño</span> is up to something, <span class="char-tag">The Grill</span> is not impressed, and your customer just got pulled into the middle of it.
-        </p>
-        <p class="body-lg reveal reveal-delay-2">
-          Food arrives. They're smiling. They're already wondering what happens next week.
-        </p>
-        <p class="body-lg reveal reveal-delay-3" style="font-family: var(--font-display); font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--ink);">
-          That's the moment that turns a first visit into a regular.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── SECTION 8 — COMING SOON ──────────────────────────────────── -->
-<section id="section-8">
-  <div class="editorial">
-    <div class="editorial-header">
-      <span class="badge reveal">✦ Coming Soon</span>
-      <h2 class="display display-lg reveal reveal-delay-1">Your characters are just <em>getting started.</em></h2>
+      <span class="eyebrow reveal">Your Cast Page</span>
+      <h2 class="display display-lg reveal reveal-delay-1">Invite them to meet the cast.<br><em>They'll remember your Truck.</em></h2>
     </div>
     <div class="editorial-body reverse">
+      <!--
+      IMAGE PROMPT (section-6.webp):
+      A phone screen showing a beautifully designed character profile page on
+      the Neka.ai website. The page shows a jalapeño character with their name,
+      personality description, relationships with other characters, and thumbnail
+      episode cards below. Clean, editorial web design visible on screen.
+      The phone is held by someone sitting at a food truck picnic table.
+      Warm, natural lighting.
+      -->
       <div class="editorial-image reveal">
-        <img src="site/section-8.webp" alt="The Grill proudly presenting a gourmet burger">
+        <img src="site/section-6.webp" alt="Character profile page on neka.ai">
       </div>
       <div class="editorial-text">
         <hr class="divider reveal reveal-delay-1">
         <p class="body-lg reveal reveal-delay-1">
-          Take a photo of your best dish and let <span class="char-tag">The Jalapeño</span>, <span class="char-tag">The Grill</span>, and <span class="char-tag">The Taco</span> each take a turn writing the caption.
+          The first time a customer encounters your Jalapeño in a post or a review response, they'll wonder — who is this character? Every post and review response links back to your cast page — one tap and they're meeting the full cast, experiencing the episodes, and going deeper into your brand.
         </p>
         <p class="body-lg reveal reveal-delay-2">
-          Same photo. Three weeks of content. Three completely different opinions.
+          That page grows every week. The more they explore it, the more connected they feel to your truck.
         </p>
         <p class="body-lg reveal reveal-delay-3">
-          <span class="char-tag">The Jalapeño</span> will be outraged. <span class="char-tag">The Grill</span> will be unmoved. <span class="char-tag">The Taco</span> will make it about herself.
-        </p>
-        <p class="body-lg reveal reveal-delay-3" style="font-style: italic;">
-          Your followers won't be able to wait for the next one.
+          Soon your regulars have favorites, inside jokes, and episodes they've sent to friends. That's not marketing anymore. That's building a brand.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── SECTION 9 — FINAL CTA ────────────────────────────────────── -->
+<!-- ─── SECTION 9 — PRICING ───────────────────────────────────────── -->
+<section id="section-pricing" style="background: var(--gray-50);">
+  <div class="editorial">
+    <div class="editorial-header">
+      <span class="eyebrow reveal">Pricing</span>
+      <h2 class="display display-lg reveal reveal-delay-1">Less than half what you spend on ice <em>every day.</em></h2>
+    </div>
+    <div class="editorial-body">
+      <!--
+      IMAGE PROMPT (section-pricing.webp):
+      A warmly lit food truck at golden hour, busy with happy customers. The
+      jalapeño character is visible on the side of the truck as part of the
+      branding. The scene feels successful, lively, and independent. Realistic
+      photographic style with warm tones.
+      -->
+      <div class="editorial-image reveal" style="aspect-ratio: 4/3;">
+        <img src="site/section-pricing.webp" alt="Successful food truck with Neka characters">
+      </div>
+      <div class="editorial-text">
+        <hr class="divider reveal reveal-delay-1">
+
+        <div class="offer-box reveal reveal-delay-1">
+          <div class="offer-price">
+            <span class="strike">$149.99</span>
+            <span class="real">$99.99</span>
+            <span class="period">/month</span>
+          </div>
+          <p class="offer-detail">Special introductory pricing. First month free. No credit card required. Cancel anytime.</p>
+        </div>
+
+        <p class="body-lg reveal reveal-delay-2">
+          You get your cast built, your sitcom written, your Instagram and Facebook connected, and your Google Reviews integration set up — all before you pay a cent.
+        </p>
+        <p class="body-lg reveal reveal-delay-3">
+          Less than $4 a day. Less than half of what you spend on ice in a day. And it replaces a part-time social media manager who doesn't have a jalapeño. Change the tone anytime. Pause anytime. Cancel anytime.
+        </p>
+        <button class="btn-primary reveal reveal-delay-4" onclick="openModal()" style="width: fit-content; margin-top: 0.5rem;">
+          Start Your First Month Free →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 10 — FINAL CTA ────────────────────────────────────── -->
 <section id="section-9">
   <div class="centered">
-    <span class="eyebrow reveal" style="color: rgba(255,255,255,0.4);">Get Early Access</span>
+    <span class="eyebrow reveal" style="color: rgba(255,255,255,0.4);">Ready?</span>
     <h2 class="display display-xl reveal reveal-delay-1">
-      Ready to give your kitchen<br>a <em>cast?</em>
+      Point us at your kitchen.<br><em>We handle the rest.</em>
     </h2>
     <p class="body-lg reveal reveal-delay-2" style="max-width: 500px; color: rgba(255,255,255,0.55);">
-      You don't need a marketing team, a content strategy, or a big budget. Just point us at your kitchen. We handle the rest.
+      No marketing team. No content strategy. No big budget. Just a cast that shows up every week and makes your truck impossible to ignore.
     </p>
 
-    <button class="btn-primary reveal reveal-delay-3" onclick="openModal()">Get Early Access</button>
+    <button class="btn-primary reveal reveal-delay-3" onclick="openModal()">Start Your First Month Free</button>
 
     <p class="reveal reveal-delay-4" style="font-size: 0.78rem; color: rgba(255,255,255,0.25); margin-top: 0.5rem;">
-      No spam. No commitments. Just early access.
+      No credit card. Cancel anytime.
     </p>
   </div>
 </section>
 
 <!-- ─── FOOTER ────────────────────────────────────────────────────── -->
 <footer>
-  <div class="footer-logo" style="display:flex; align-items:center; gap:0.5rem; justify-content:center;">
+  <div style="display:flex; align-items:center; gap:0.5rem; justify-content:center;">
     <img src="site/logo.webp" alt="Neka.AI" style="height:28px; width:28px; object-fit:contain; opacity:0.85;">
     <span style="font-family:'Oswald',sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:0.08em; font-size:1rem; color:rgba(255,255,255,0.75);">Neka.AI</span>
   </div>
@@ -930,7 +1083,6 @@ footer p {
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
     text-align: center;
   ">
-    <!-- Close button -->
     <button onclick="closeModal()" style="
       position: absolute;
       top: 1rem; right: 1rem;
@@ -945,20 +1097,22 @@ footer p {
       transition: background 0.2s;
     " onmouseover="this.style.background='var(--gray-200)'" onmouseout="this.style.background='var(--gray-100)'">✕</button>
 
-    <!-- Default state -->
     <div id="modal-default">
       <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌶️</div>
       <h3 style="font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.02em; margin-bottom: 0.5rem; color: var(--ink);">
-        Get Early Access
+        Start Your First Month Free
       </h3>
-      <p style="font-size: 0.95rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 1.75rem;">
-        We're rolling out Neka.AI to a select group of restaurants and food trucks first. Drop your email and our team will reach out very soon.
+      <p style="font-size: 0.95rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 0.75rem;">
+        Drop your email and we'll reach out to get your cast built and your truck set up.
+      </p>
+      <p style="font-size: 0.82rem; color: var(--accent-dark); font-weight: 500; margin-bottom: 1.5rem;">
+        First month free · $99.99/mo introductory rate · No credit card
       </p>
       <form onsubmit="handleModalSubmit(event)" style="display: flex; flex-direction: column; gap: 0.75rem;">
         <input
           type="email"
           id="modal-email"
-          placeholder="your@restaurant.com"
+          placeholder="your@foodtruck.com"
           required
           oninput="validateModalEmail()"
           style="
@@ -971,6 +1125,7 @@ footer p {
             outline: none;
             transition: border-color 0.2s ease;
             text-align: center;
+            background: var(--white);
           "
           onfocus="this.style.borderColor='var(--accent)'"
           onblur="this.style.borderColor='var(--gray-200)'"
@@ -993,27 +1148,24 @@ footer p {
           opacity: 0;
           transition: opacity 0.4s ease;
           text-align: center;
-        ">✓ Done!</div>
+        ">✓ We'll be in touch within 24 hours!</div>
       </form>
       <p style="font-size: 0.75rem; color: var(--gray-400); margin-top: 0.25rem;">
-        No spam. No commitments. Just early access.
+        No spam. No commitments. Just your cast.
       </p>
     </div>
 
-    <!-- Success state (kept but not used for primary flow) -->
     <div id="modal-success" style="display: none;"></div>
   </div>
 </div>
 
 <!-- ─── SCRIPTS ───────────────────────────────────────────────────── -->
 <script>
-  // Nav scroll effect
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 20);
   });
 
-  // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -1026,7 +1178,6 @@ footer p {
 
   reveals.forEach(el => observer.observe(el));
 
-  // Modal
   const overlay = document.getElementById('modal-overlay');
   const modal = document.getElementById('modal');
 
@@ -1046,7 +1197,6 @@ footer p {
     setTimeout(() => {
       overlay.style.display = 'none';
       document.body.style.overflow = '';
-      // Reset to default state
       document.getElementById('modal-default').style.display = 'block';
       document.getElementById('modal-email').value = '';
       const btn = document.getElementById('modal-submit-btn');
@@ -1058,16 +1208,14 @@ footer p {
       const doneEl = document.getElementById('modal-done');
       doneEl.style.opacity = '0';
       doneEl.style.color = '#2D8A4E';
-      doneEl.textContent = '✓ Done!';
+      doneEl.textContent = '✓ We\'ll be in touch within 24 hours!';
     }, 300);
   }
 
-  // Close on Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && overlay.style.display === 'flex') closeModal();
   });
 
-  // Email validation — enable button only when format is valid
   function validateModalEmail() {
     const input = document.getElementById('modal-email');
     const btn = document.getElementById('modal-submit-btn');
@@ -1077,7 +1225,6 @@ footer p {
     btn.style.cursor = valid ? 'pointer' : 'not-allowed';
   }
 
-  // Submit — POST to API, flash "Done" on 200
   async function handleModalSubmit(e) {
     e.preventDefault();
     const email = document.getElementById('modal-email').value.trim();
@@ -1097,16 +1244,12 @@ footer p {
       });
 
       if (res.ok) {
-        // Flash "Done" below the button
         doneEl.style.opacity = '1';
         btn.textContent = 'Count Me In';
         btn.style.background = '#2D8A4E';
         btn.style.opacity = '1';
-
-        // Close modal after a short pause
         setTimeout(() => closeModal(), 2200);
       } else {
-        // Non-200 — re-enable and show generic error
         btn.textContent = 'Try Again';
         btn.disabled = false;
         btn.style.opacity = '1';
